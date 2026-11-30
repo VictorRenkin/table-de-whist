@@ -2,7 +2,7 @@
 
 Compteur de points pour quatre joueurs.
 
-**[Ouvrir Table de whist](https://victorrenkin.github.io/table-de-whist/?v=71c7b2a)**
+**[Ouvrir Table de whist](https://victorrenkin.github.io/table-de-whist/?v=touch)**
 
 ## Démarrer une partie
 

@@ -1,8 +1,5 @@
 "use strict";
 
-// Safari can ignore viewport zoom limits for pinch gestures.
-document.addEventListener("gesturestart", event => event.preventDefault(), { passive: false });
-
 const byId = id => document.getElementById(id);
 const sum = values => values.reduce((total, value) => total + value, 0);
 const seats = [0, 1, 2, 3];
