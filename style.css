@@ -61,7 +61,7 @@ legend { padding: 0; margin-bottom: 7px; }
 .pick input { appearance: auto; accent-color: var(--felt); width: 17px; min-height: auto; height: 17px; flex: none; margin: 0; }
 .choices { display: flex; flex-wrap: wrap; gap: 6px; }
 .announcement-list { display: grid; gap: 6px; }
-.announcement-list .choice { justify-content: space-between; }
+.announcement-list .choice { justify-content: flex-start; }
 .choice-points { white-space: nowrap; margin-left: 4px; font-variant-numeric: tabular-nums; }
 #fixed-points { margin: 0 0 12px; font-weight: 650; }
 .choice { position: relative; flex: 1 0 auto; justify-content: center; text-align: center; }

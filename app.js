@@ -311,10 +311,7 @@ const announcementGroups = {
 function updateFamily() {
   const ids = announcementGroups[selectedValue("family")] ?? [];
   byId("announcement").hidden = !ids.length;
-  radioChoices("contracts", "contract", ids.map(id => {
-    const contract = contracts[id];
-    return [contract.name, id, contract.win[0][1]];
-  }), false);
+  radioChoices("contracts", "contract", ids.map(id => [contracts[id].name, id]), false);
   updateContract();
 }
 
