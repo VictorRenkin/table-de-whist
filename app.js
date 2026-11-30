@@ -46,7 +46,6 @@ const contracts = {
   gc: fixed("Grand chelem", 1, 200, 200),
   manual: { name: "Saisie manuelle" }
 };
-const arbitration = new Set(["e11", "e12", "e13", "gm", "a10", "a11", "gme", "pc", "gc"]);
 
 function defaultState() {
   return { names: seats.map(i => `Joueur ${i + 1}`), first: 0, rounds: [] };
@@ -158,7 +157,7 @@ function updateResults() {
   byId("manual").hidden = !manual;
   byId("note").textContent = manual
     ? "Saisis les quatre écarts. Leur somme doit faire 0. Les fractions comme 2/3 sont acceptées."
-    : arbitration.has(contractId()) ? "Le barème indique de faire appel à l’arbitre pour cette annonce." : "";
+    : "";
   if (!manual) {
     const outcome = selectedValue("outcome");
     const results = outcome === "mixed" ? [] : contract[outcome];
