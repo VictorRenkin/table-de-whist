@@ -14,6 +14,7 @@
 [hidden] { display: none !important; }
 html, body, dialog {
   touch-action: manipulation;
+  touch-action: pan-x pan-y;
 }
 body { margin: 0; }
 .wrap { width: min(1080px, calc(100% - 36px)); margin-inline: auto; }
