@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#133b31">
+<title>Table de whist</title>
+<link rel='icon' href='data:,'>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="masthead"><div class="wrap top">
+  <div class="brand"><span aria-hidden="true">♠</span> Table de whist</div>
+  <button id="settings" class="outline">Ordre et joueurs</button>
+</div></header>
+<main class="wrap">
+  <section class="felt" aria-labelledby="score-title">
+    <h1 id="score-title">Feuille de score</h1>
+    <div id="players" class="players"></div>
+    <div class="turn"><strong id="next"></strong><span id="order"></span></div>
+  </section>
+  <div class="layout">
+    <section class="panel">
+      <div class="heading section-heading"><h2>Nouvelle manche</h2><span id="round-number"></span></div>
+      <form id="round">
+        <label for="contract">Annonce</label>
+        <select id="contract"></select>
+        <div id="automatic">
+          <fieldset><legend>Résultat</legend><div id="outcomes" class="choices"></div></fieldset>
+          <fieldset id="details"><legend id="detail-label">Plis</legend><div id="results" class="choices"></div></fieldset>
+          <fieldset><legend id="role">Joueur(s) de l’annonce</legend><div id="picks" class="picks"></div></fieldset>
+        </div>
+        <div id="manual" class="manual" hidden></div>
+        <p id="note" class="hint"></p>
+        <div id="preview" class="preview" aria-live="polite"></div>
+        <button id="save" class="primary" type="submit">Enregistrer la manche</button>
+      </form>
+    </section>
+    <section class="panel history-panel">
+      <div class="heading section-heading"><h2>Historique</h2><button id="undo" class="text-button" hidden>Annuler la dernière</button></div>
+      <div id="history"></div>
+    </section>
+  </div>
+  <p class="footer" id="storage-status">Partie sauvegardée sur cet appareil.</p>
+</main>
+<dialog id="setup">
+  <form id="setup-form">
+    <h2>Ordre et joueurs</h2>
+    <p class="hint">Saisis les noms dans l’ordre autour de la table.</p>
+    <div id="names" class="names"></div>
+    <label for="first">Premier à parler à la prochaine manche</label>
+    <select id="first"></select>
+    <div class="dialog-actions"><button class="primary">Enregistrer</button><button type="button" id="close-settings">Fermer</button></div>
+    <button class="text-button danger" id="reset" type="button">Réinitialiser la partie</button>
+  </form>
+</dialog>
+</body>
+</html>
+
+
