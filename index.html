@@ -24,17 +24,20 @@
     <section class="panel">
       <div class="heading section-heading"><h2>Nouvelle manche</h2><span id="round-number"></span></div>
       <form id="round">
-        <label for="contract">Annonce</label>
-        <select id="contract"></select>
+        <fieldset><legend>Type d’annonce</legend><div id="families" class="choices"></div></fieldset>
+        <fieldset id="announcement" hidden><legend>Annonce et gain de base par joueur</legend><div id="contracts" class="announcement-list"></div></fieldset>
+        <div id="round-fields" hidden>
         <div id="automatic">
           <fieldset><legend>Résultat</legend><div id="outcomes" class="choices"></div></fieldset>
           <fieldset id="details"><legend id="detail-label">Plis</legend><div id="results" class="choices"></div></fieldset>
+          <p id="fixed-points" class="hint" hidden></p>
           <fieldset><legend id="role">Joueur(s) de l’annonce</legend><div id="picks" class="picks"></div></fieldset>
         </div>
         <div id="manual" class="manual" hidden></div>
         <p id="note" class="hint"></p>
         <div id="preview" class="preview" aria-live="polite"></div>
         <button id="save" class="primary" type="submit">Enregistrer la manche</button>
+        </div>
       </form>
     </section>
     <section class="panel history-panel">

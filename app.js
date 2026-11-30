@@ -130,34 +130,45 @@ function renderSheet() {
   byId("undo").hidden = !history.length;
 }
 
-function radioChoices(container, name, options) {
-  byId(container).replaceChildren(...options.map(([label, value], index) => {
+function radioChoices(container, name, options, selectFirst = true) {
+  byId(container).replaceChildren(...options.map(([label, value, points], index) => {
     const choice = element("label", undefined, "pick choice");
     const input = element("input");
     input.type = "radio";
     input.name = name;
     input.value = value;
-    input.checked = index === 0;
-    choice.append(input, label);
+    input.checked = selectFirst && index === 0;
+    choice.append(input, element("span", label));
+    if (points !== undefined) {
+      choice.append(element("strong", signedPoints(points), `choice-points ${points < 0 ? "loss" : "gain"}`));
+    }
     return choice;
   }));
 }
 
-const selectedValue = name => byId("round").elements[name].value;
+const selectedValue = name => byId("round").querySelector(`input[name="${name}"]:checked`)?.value;
+const signedPoints = points => `${formatPoints(points * 6, true)} pts`;
+const contractId = () => selectedValue("family") === "manual" ? "manual" : selectedValue("contract");
 
 function updateResults() {
-  const contract = contracts[byId("contract").value];
+  const contract = contracts[contractId()];
+  if (!contract) return;
   const manual = !contract.count;
   byId("automatic").hidden = manual;
   byId("manual").hidden = !manual;
   byId("note").textContent = manual
     ? "Saisis les quatre écarts. Leur somme doit faire 0. Les fractions comme 2/3 sont acceptées."
-    : arbitration.has(byId("contract").value) ? "Le barème indique de faire appel à l’arbitre pour cette annonce." : "";
+    : arbitration.has(contractId()) ? "Le barème indique de faire appel à l’arbitre pour cette annonce." : "";
   if (!manual) {
     const outcome = selectedValue("outcome");
     const results = outcome === "mixed" ? [] : contract[outcome];
-    radioChoices("results", "result", results.map(([label], index) => [label, index]));
+    const direction = outcome === "lose" ? -1 : 1;
+    radioChoices("results", "result", results.map(([label, points], index) => [label, index, points * direction]));
     byId("details").hidden = results.length < 2;
+    byId("fixed-points").hidden = results.length !== 1;
+    if (results.length === 1) {
+      byId("fixed-points").textContent = `${signedPoints(results[0][1] * direction)} par joueur de l’annonce`;
+    }
     byId("detail-label").textContent = contract.mixed ? "Nombre de joueurs"
       : results.some(([label]) => label.endsWith(" plis")) ? "Plis réalisés" : "Type de résultat";
     updatePicks();
@@ -166,7 +177,9 @@ function updateResults() {
 }
 
 function updateContract() {
-  const contract = contracts[byId("contract").value];
+  const contract = contracts[contractId()];
+  byId("round-fields").hidden = !contract;
+  if (!contract) return;
   const outcomes = [["Réussi", "win"], ["Perdu", "lose"]];
   if (contract.mixed) outcomes.push(["Un réussi et un perdu", "mixed"]);
   radioChoices("outcomes", "outcome", outcomes);
@@ -176,7 +189,7 @@ function updateContract() {
 
 function updatePicks() {
   const outcome = selectedValue("outcome");
-  const contract = contracts[byId("contract").value];
+  const contract = contracts[contractId()];
   byId("role").textContent = outcome === "mixed" ? "Choisis qui a réussi et qui a perdu" : "Qui a fait l’annonce ?";
   const picks = byId("picks");
   if (outcome === "mixed") {
@@ -223,7 +236,8 @@ function parsePoints(value) {
 }
 
 function getDraft() {
-  const contract = contracts[byId("contract").value];
+  const contract = contracts[contractId()];
+  if (!contract) return {};
   if (!contract.count) {
     const points = [...byId("manual").querySelectorAll("input")].map(input => parsePoints(input.value));
     if (!points.every(value => Number.isSafeInteger(value) && Math.abs(value) <= 6000000)) {
@@ -288,19 +302,28 @@ function openSettings() {
 }
 
 const announcementGroups = {
-  "Par deux": ["e8", "e9", "e10", "e11", "e12", "e13", "trou"],
-  "Seul": ["s6", "s7", "s8"],
-  "Misères": ["pm", "gm", "gme"],
-  "Abondances et chelems": ["a9", "a10", "a11", "pc", "gc"]
+  solo: ["s6", "s7", "s8"],
+  duo: ["e8", "e9", "e10", "e11", "e12", "e13", "trou"],
+  misere: ["pm", "gm", "gme"],
+  other: ["a9", "a10", "a11", "pc", "gc"]
 };
-for (const [label, ids] of Object.entries(announcementGroups)) {
-  const group = element("optgroup");
-  group.label = label;
-  group.append(...ids.map(id => new Option(contracts[id].name, id)));
-  byId("contract").append(group);
+
+function updateFamily() {
+  const ids = announcementGroups[selectedValue("family")] ?? [];
+  byId("announcement").hidden = !ids.length;
+  radioChoices("contracts", "contract", ids.map(id => {
+    const contract = contracts[id];
+    return [contract.name, id, contract.win[0][1]];
+  }), false);
+  updateContract();
 }
-byId("contract").add(new Option(contracts.manual.name, "manual"));
-byId("contract").onchange = updateContract;
+
+radioChoices("families", "family", [
+  ["Seul", "solo"], ["À deux", "duo"], ["Misères", "misere"],
+  ["Abondances et chelems", "other"], ["Saisie manuelle", "manual"]
+], false);
+byId("families").onchange = updateFamily;
+byId("contracts").onchange = updateContract;
 byId("outcomes").onchange = updateResults;
 byId("results").onchange = () => {
   updatePicks();
@@ -321,7 +344,8 @@ byId("round").onsubmit = event => {
 };
 
 function updatePicksAfterRound() {
-  if (byId("contract").value === "manual") updateManual();
+  if (!contractId()) return;
+  if (contractId() === "manual") updateManual();
   else updatePicks();
   updatePreview();
 }

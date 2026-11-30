@@ -60,8 +60,12 @@ legend { padding: 0; margin-bottom: 7px; }
 .pick:has(input:checked) { background: #e7f0e7; border-color: #4e7661; }
 .pick input { appearance: auto; accent-color: var(--felt); width: 17px; min-height: auto; height: 17px; flex: none; margin: 0; }
 .choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.announcement-list { display: grid; gap: 6px; }
+.announcement-list .choice { justify-content: space-between; }
+.choice-points { white-space: nowrap; margin-left: 4px; font-variant-numeric: tabular-nums; }
+#fixed-points { margin: 0 0 12px; font-weight: 650; }
 .choice { position: relative; flex: 1 0 auto; justify-content: center; text-align: center; }
-.choice input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.choice input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
 .choice:has(input:focus-visible) { outline: 3px solid #ad6e19; outline-offset: 2px; }
 .primary { width: 100%; background: var(--felt); color: #fffaf0; border-color: var(--felt); }
 .primary:hover:not(:disabled) { background: #245446; }
