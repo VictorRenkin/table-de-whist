@@ -12,8 +12,11 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+html, body, dialog {
+  touch-action: manipulation;
+  touch-action: pan-x pan-y;
+}
 body { margin: 0; }
-button, select, input, .pick, summary { touch-action: manipulation; }
 .wrap { width: min(1080px, calc(100% - 36px)); margin-inline: auto; }
 .masthead { background: #fbfaf5; border-bottom: 1px solid var(--line); }
 .top, .heading, .turn { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
